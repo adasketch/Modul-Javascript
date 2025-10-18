@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modal Form Cantik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          boxShadow: {
+            glow: '0 10px 30px rgba(59,130,246,.25)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 flex items-center justify-center p-6">
+
+  <!-- Toggle Tema (opsional) -->
+  <button
+    id="themeBtn"
+    class="absolute top-4 right-4 text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur border border-white/10">
+    Toggle Dark/Light
+  </button>
+
+  <!-- Tombol Buka Modal -->
+  <button
+    onclick="openModal()"
+    class="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium shadow-glow hover:shadow-xl hover:from-blue-500 hover:to-indigo-500 transition">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1Z"/></svg>
+    Buka Formulir
+  </button>
+
+  <!-- Backdrop + Modal -->
+  <div id="modal" class="fixed inset-0 hidden">
+    <!-- Backdrop blur -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300" id="backdrop" onclick="closeModal()"></div>
+
+    <!-- Dialog -->
+    <div
+      id="dialog"
+      class="absolute inset-0 flex items-center justify-center p-4 opacity-0 translate-y-4 scale-95 transition-all duration-300">
+      <div class="w-full max-w-md rounded-2xl border border-white/10 bg-white/10 dark:bg-white/10 backdrop-blur-xl p-6 shadow-2xl ring-1 ring-white/10">
+
+        <!-- Header -->
+        <div class="mb-6">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold">Form Pendaftaran</h2>
+              <p class="text-sm text-slate-300">Isi data dengan benar, ya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="form" novalidate>
+          <!-- Nama -->
+          <div class="mb-4">
+            <label for="nama" class="mb-1.5 block text-sm font-medium">Nama</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5.006 5.006 0 0 0 5 5Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z"/></svg>
+              </span>
+              <input
+                id="nama"
+                type="text"
+                placeholder="Nama lengkap"
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white/70 dark:bg-white/5 text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-transparent transition">
+            </div>
+            <p class="mt-1 text-xs text-rose-400 hidden" id="err-nama"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-4">
+            <label for="email" class="mb-1.5 block text-sm font-medium">Email</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2Zm0 6.75-8 4.8-8-4.8V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2Z"/></svg>
+              </span>
+              <input
+                id="email"
+                type="email"
+                placeholder="nama@domain.com"
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white/70 dark:bg-white/5 text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-transparent transition">
+            </div>
+            <p class="mt-1 text-xs text-rose-400 hidden" id="err-email"></p>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-5">
+            <label for="password" class="mb-1.5 block text-sm font-medium">Password</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6 0V6a2 2 0 0 1 4 0v2Z"/></svg>
+              </span>
+              <input
+                id="password"
+                type="password"
+                placeholder="Minimal 8 karakter"
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/70 dark:bg-white/5 text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-transparent transition">
+              <button type="button" id="togglePass" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200">
+                <svg id="eye" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Zm0 12a5 5 0 1 1 5-5 5.006 5.006 0 0 1-5 5Z"/></svg>
+              </button>
+            </div>
+            <p class="mt-1 text-xs text-rose-400 hidden" id="err-password"></p>
+          </div>
+
+          <!-- Alert global -->
+          <div id="alert" class="hidden mb-4 text-sm px-3 py-2 rounded-lg border border-rose-300/30 bg-rose-500/10 text-rose-200"></div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="closeModal()"
+              class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10">
+              Batal
+            </button>
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium shadow-glow hover:shadow-xl hover:from-blue-500 hover:to-indigo-500 transition">
+              Kirim
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast sukses -->
+  <div id="toast"
+       class="pointer-events-none fixed bottom-4 inset-x-0 flex justify-center opacity-0 transition-opacity">
+    <div class="px-4 py-2 rounded-full bg-emerald-500 text-white shadow-xl">
+      Form berhasil dikirim 🎉
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle (opsional)
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('text-slate-900');
+      document.body.classList.toggle('text-slate-100');
+      document.body.classList.toggle('from-slate-50');
+      document.body.classList.toggle('to-slate-200');
+    });
+
+    // Modal controls + animasi
+    const modal = document.getElementById('modal');
+    const dialogue = document.getElementById('dialog');
+    const backdrop = document.getElementById('backdrop');
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        dialogue.classList.remove('opacity-0', 'translate-y-4', 'scale-95');
+      });
+      // fokus pertama
+      setTimeout(() => document.getElementById('nama').focus(), 200);
+    }
+
+    function closeModal() {
+      backdrop.classList.add('opacity-0');
+      dialogue.classList.add('opacity-0', 'translate-y-4', 'scale-95');
+      setTimeout(() => modal.classList.add('hidden'), 250);
+    }
+
+    // Toggle show/hide password
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const pass = document.getElementById('password');
+      pass.type = pass.type === 'password' ? 'text' : 'password';
+    });
+
+    // Validasi
+    const form = document.getElementById('form');
+    const errNama = document.getElementById('err-nama');
+    const errEmail = document.getElementById('err-email');
+    const errPassword = document.getElementById('err-password');
+    const alertBox = document.getElementById('alert');
+    const toast = document.getElementById('toast');
+
+    function showError(el, msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function clearErrors() {
+      [errNama, errEmail, errPassword].forEach(e => e.classList.add('hidden'));
+      alertBox.classList.add('hidden');
+    }
+    function borderDanger(input, on) {
+      input.classList.toggle('ring-2', on);
+      input.classList.toggle('ring-rose-500/60', on);
+      input.classList.toggle('border-rose-400/40', on);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      const nama = document.getElementById('nama');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+
+      let valid = true;
+
+      // Wajib isi
+      if (!nama.value.trim()) {
+        showError(errNama, 'Nama wajib diisi.');
+        borderDanger(nama, true);
+        valid = false;
+      } else borderDanger(nama, false);
+
+      if (!email.value.trim()) {
+        showError(errEmail, 'Email wajib diisi.');
+        borderDanger(email, true);
+        valid = false;
+      } else {
+        // pola email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value.trim())) {
+          showError(errEmail, 'Format email tidak valid (nama@domain.com).');
+          borderDanger(email, true);
+          valid = false;
+        } else borderDanger(email, false);
+      }
+
+      if (!password.value.trim()) {
+        showError(errPassword, 'Password wajib diisi.');
+        borderDanger(password, true);
+        valid = false;
+      } else if (password.value.length < 8) {
+        showError(errPassword, 'Password minimal 8 karakter.');
+        borderDanger(password, true);
+        valid = false;
+      } else borderDanger(password, false);
+
+      if (!valid) {
+        alertBox.textContent = 'Periksa kembali input kamu.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      // Sukses
+      closeModal();
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 1800);
+      form.reset();
+    });
+
+    // ESC untuk tutup modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
